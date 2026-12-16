@@ -1,6 +1,6 @@
 # Zephyr: Trip Weather Voice Assistant (PolyAI)
 
-Zephyr is a voice assistant built in PolyAI Agent Studio that tells travelers the expected weather at their destination on their travel date. It was built for the Acliviti AI Engineer final interview assessment by Jack Paulson, December 2026.
+Zephyr is a voice assistant built in PolyAI Agent Studio that tells travelers the expected weather at their destination on their travel date.
 
 **Try it:** [Talk to Zephyr (live PolyAI demo)](https://studio.poly.ai/demo/86b4d5dd-8a5f-4096-a265-fe6fe5ae8267)
 
