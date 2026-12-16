@@ -7,10 +7,9 @@
 # Single attempt by design: the platform has no documented way to reset collected entities,
 # and looping back re-fired the condition on stale values.
 
-
 def check_identity(conv: Conversation, flow: Flow):
     PROFILES = {"482913": {"zip": "85004", "first_name": "Jack",
-                           "destination": "Denver", "travel_date": "2027-08-20"}}  # test identity only
+                           "destination": "Denver", "travel_date": "2027-08-20"}}
 
     conv.state.idv_attempts = (conv.state.idv_attempts or 0) + 1
 
@@ -22,6 +21,7 @@ def check_identity(conv: Conversation, flow: Flow):
 
     trip = entity_digits("trip_number")
     zip_code = entity_digits("zip_code")
+    conv.log.info("idv_debug", trip=trip, zip=zip_code)
 
     p = PROFILES.get(trip)
 
@@ -32,7 +32,11 @@ def check_identity(conv: Conversation, flow: Flow):
         conv.state.travel_date = p["travel_date"]
         conv.log.info("idv_success", attempts=conv.state.idv_attempts)
         flow.goto_step("Share Saved Trip", "verified")
-        return
+        # Speak the saved trip here so it is always said before the step can exit.
+        from datetime import date
+        d = date.fromisoformat(p["travel_date"])
+        spoken_date = f"{d.strftime('%B')} {d.day}"
+        return {"utterance": f"Thanks, {p['first_name']}. Your saved trip is to {p['destination']} on {spoken_date}. Would you like me to check the weather there?"}
 
     conv.log.info("idv_fail", attempts=conv.state.idv_attempts)
     flow.goto_step("Verification Failed", "failed")
